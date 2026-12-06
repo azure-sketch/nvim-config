@@ -29,10 +29,9 @@ local function goto_editor()
   error("サイドバー以外の編集ウィンドウが見つかりません")
 end
 
--- except を指定すると、そのビューは閉じずに残す。
-local function close_views(except)
+local function close_views()
   for _, name in ipairs(views.names()) do
-    local win = name ~= except and views.find(name) or nil
+    local win = views.find(name)
 
     if win then
       local spec = views.get(name)
@@ -118,18 +117,14 @@ function M.toggle(name)
   local was_visible = views.find(name) ~= nil
   local editor = goto_editor()
 
-  if was_visible then
-    -- 同じビューなら閉じるだけ。
-    close_views()
-  else
-    -- 先に新しいビューを開き、そのあと古いビューを閉じる。
-    -- 左の列が一度も空にならないので、編集領域の幅が変わらない。
-    spec.open()
-    close_views(name)
-  end
+  close_views()
 
   if vim.api.nvim_win_is_valid(editor) then
     vim.api.nvim_set_current_win(editor)
+  end
+
+  if not was_visible then
+    spec.open()
   end
 end
 

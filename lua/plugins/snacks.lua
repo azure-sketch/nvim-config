@@ -41,12 +41,6 @@ return {
         position = "bottom",
         height = layout.terminal.height,
 
-        -- 窓に snacks_win の目印が付いた直後に edgy へ拾わせる。
-        -- 非同期の再配置待ちの間に、全幅の下分割が画面に出るのを防ぐ。
-        on_win = function()
-          require("edgy.layout").update()
-        end,
-
         keys = {
           editor = {
             bindings.lhs("focus_editor"),

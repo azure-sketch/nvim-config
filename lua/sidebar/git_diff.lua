@@ -5,14 +5,10 @@ function M.setup()
     group = vim.api.nvim_create_augroup("SidebarGitDiff", { clear = true }),
     pattern = "CodeDiffRender",
     callback = function(event)
-      -- 入力モードでも差分・マージ画面のタブごと閉じる。
-      require("codediff").set_keymap(
-        event.data.tabpage,
-        { "n", "i" },
-        "<C-w>",
-        "<Cmd>tabclose<CR>",
-        { desc = "Close diff view" }
-      )
+      -- 通常エディタの Ctrl+W と取り合わないよう、Alt+W を使う。
+      require("codediff").set_keymap(event.data.tabpage, { "n", "i" }, "<A-w>", "<Cmd>tabclose<CR>", {
+        desc = "Close diff view",
+      })
     end,
   })
 end

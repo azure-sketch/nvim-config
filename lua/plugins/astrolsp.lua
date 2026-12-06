@@ -4,6 +4,11 @@ return {
 
   ---@type AstroLSPOpts
   opts = {
+    -- 起動時から inlay hint を表示する（ヒントを返すのは vtsls・lua_ls・rust-analyzer。設定は各サーバー側）
+    features = {
+      inlay_hints = true,
+    },
+
     -- 有効にする言語サーバー（サーバー固有の設定は after/lsp/ に置く）
     -- eslint・biome は、プロジェクトに設定ファイルがあるときだけ起動する（nvim-lspconfig の root_dir）
     -- Rust の rust-analyzer は rustaceanvim が起動するので、ここには書かない

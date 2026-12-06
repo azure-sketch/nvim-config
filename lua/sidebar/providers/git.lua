@@ -22,5 +22,7 @@ return {
         vim.bo[event.buf].buflisted = false
       end,
     })
+
+    require("sidebar.git_diff").setup()
   end,
 }

@@ -3,12 +3,20 @@ return {
     "NeogitOrg/neogit",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "sindrets/diffview.nvim",
+      "esmuellert/codediff.nvim",
     },
     cmd = "Neogit",
+    init = function()
+      -- Neovim から起動する git だけに status.showUntrackedFiles=all を適用し、
+      -- 未追跡フォルダをファイル単位で表示する。
+      vim.env.GIT_CONFIG_COUNT = "1"
+      vim.env.GIT_CONFIG_KEY_0 = "status.showUntrackedFiles"
+      vim.env.GIT_CONFIG_VALUE_0 = "all"
+    end,
     opts = {
       kind = "split",
-      integrations = { diffview = true },
+      diff_viewer = "codediff",
+      integrations = { codediff = true },
       status = {
         -- neo-tree のバッジ表記(M/A/U/D/R/C)に揃える。
         mode_text = {

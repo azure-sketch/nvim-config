@@ -11,7 +11,6 @@ local function resume_editor()
 
     if vim.bo[buf].buftype == ""
         and vim.bo[buf].modifiable
-        and not vim.api.nvim_buf_get_name(buf):match("^fugitive://")
     then
       vim.cmd("startinsert")
     end

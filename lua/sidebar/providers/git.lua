@@ -4,33 +4,22 @@ return {
   desc = "Focus Git sidebar",
 
   match = function(buf)
-    return vim.bo[buf].filetype == "fugitive"
+    return vim.bo[buf].filetype == "NeogitStatus"
   end,
 
   open = function()
-    vim.cmd("Git")
+    require("neogit").open({ kind = "split" })
   end,
 
   -- edgy.nvim 用の表示情報。
-  edgy = { title = "Git", help = "g?:Help", ft = "fugitive" },
+  edgy = { title = "Git", help = "?:Help", ft = "NeogitStatus" },
 
   setup = function()
-    local group = vim.api.nvim_create_augroup("SidebarGitBuffer", { clear = true })
-
     vim.api.nvim_create_autocmd("FileType", {
-      group = group,
-      pattern = "fugitive",
+      group = vim.api.nvim_create_augroup("SidebarGitBuffer", { clear = true }),
+      pattern = "NeogitStatus",
       callback = function(event)
         vim.bo[event.buf].buflisted = false
-      end,
-    })
-
-    vim.api.nvim_create_autocmd("BufWinEnter", {
-      group = group,
-      pattern = "fugitive://*",
-      callback = function(event)
-        vim.bo[event.buf].buflisted = false
-        vim.cmd("redrawtabline")
       end,
     })
 

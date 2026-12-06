@@ -8,6 +8,7 @@ return {
       on_highlights = function(hl, colors)
         require("sidebar.neo_tree_git").highlights(hl, colors)
         require("sidebar.search_highlights").apply(hl)
+        require("theme.neogit").highlights(hl, colors)
       end,
     },
   },

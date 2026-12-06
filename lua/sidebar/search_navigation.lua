@@ -73,7 +73,7 @@ local function list_result(win)
   local buf = vim.api.nvim_win_get_buf(win)
   local name = vim.api.nvim_buf_get_name(buf)
   if vim.bo[buf].buftype ~= "" or name == ""
-      or name:match("^fugitive://") or vim.fn.isdirectory(name) == 1
+      or vim.fn.isdirectory(name) == 1
   then
     return
   end

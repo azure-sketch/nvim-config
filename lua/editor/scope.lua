@@ -20,12 +20,6 @@ function M.is_editable(buf)
     return false
   end
 
-  local name = vim.api.nvim_buf_get_name(buf)
-
-  if name:match("^fugitive://") then
-    return false
-  end
-
   -- 通常ファイルと、ファイルエディタではない入力領域を対象にする。
   return vim.bo[buf].buftype == "" or M.is_input_area(buf)
 end

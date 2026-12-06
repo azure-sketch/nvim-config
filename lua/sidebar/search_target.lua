@@ -20,8 +20,7 @@ local function is_editor(win)
     return false
   end
   return vim.bo[buf].filetype == "snacks_dashboard"
-    or (vim.bo[buf].buftype == ""
-      and not vim.api.nvim_buf_get_name(buf):match("^fugitive://"))
+    or vim.bo[buf].buftype == ""
 end
 
 -- 通常ファイルと起動画面を対象に、現在または最後に操作した編集窓を選ぶ。

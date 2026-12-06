@@ -148,14 +148,33 @@ local function provider(self)
   return " " .. left:gsub("%%", "%%%%") .. "%=" .. right:gsub("%%", "%%%%") .. " "
 end
 
+-- Window events fire while windows are still being created or moved
+-- (terminal open, sidebar toggle). Redrawing right then paints a half-built
+-- layout, so wait until edgy's debounced layout (50ms) has finished.
+local SETTLE_MS = 100
+
 function M.wrap(statusline)
   local group = vim.api.nvim_create_augroup("NeoTreeActionGuide", { clear = true })
+  local pending = false
+
   vim.api.nvim_create_autocmd({ "CursorMoved", "BufEnter", "WinEnter", "ModeChanged", "VimResized" }, {
     group = group,
     callback = function(event)
-      if event.event ~= "CursorMoved" or vim.bo.filetype == "neo-tree" then
-        vim.cmd.redrawstatus()
+      if event.event == "CursorMoved" or event.event == "ModeChanged" then
+        if event.event ~= "CursorMoved" or vim.bo.filetype == "neo-tree" then
+          vim.cmd.redrawstatus()
+        end
+        return
       end
+
+      if pending then
+        return
+      end
+      pending = true
+      vim.defer_fn(function()
+        pending = false
+        vim.cmd.redrawstatus()
+      end, SETTLE_MS)
     end,
   })
 

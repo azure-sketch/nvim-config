@@ -48,24 +48,24 @@ function M.git_status(config, node, state)
   }
 end
 
--- VS Code Tokyo Night: themes/tokyo-night-color-theme.json, gitDecoration.*.
+-- Color values are shared with other Git views via theme.git_colors.
 function M.highlights(hl, colors)
+  local palette = require("theme.git_colors")
+
   hl.NeoTreeDirectoryName = { link = "NeoTreeFileName" }
   hl.NeoTreeRootName = { link = "NeoTreeFileName" }
-  hl.NeoTreeGitModified = { fg = "#6183bb" }
-  hl.NeoTreeGitAdded = { fg = "#449dab" }
-  hl.NeoTreeGitUntracked = { fg = "#449dab" }
-  hl.NeoTreeGitRenamed = { fg = "#449dab" }
-  hl.NeoTreeGitDeleted = { fg = "#914c54" }
-  hl.NeoTreeGitIgnored = { fg = "#515670" }
-  -- Composite #e0af68cc against Neo-tree's background instead of dropping alpha.
+  hl.NeoTreeGitModified = { fg = palette.modified }
+  hl.NeoTreeGitAdded = { fg = palette.added }
+  hl.NeoTreeGitUntracked = { fg = palette.untracked }
+  hl.NeoTreeGitRenamed = { fg = palette.renamed }
+  hl.NeoTreeGitDeleted = { fg = palette.deleted }
+  hl.NeoTreeGitIgnored = { fg = palette.ignored }
+  -- Composite the conflict color against Neo-tree's background instead of dropping alpha.
   local background = hl.NeoTreeNormal and hl.NeoTreeNormal.bg or colors.bg_sidebar
   if not background or background == "NONE" then
     background = colors.bg
   end
-  hl.NeoTreeGitConflict = {
-    fg = require("tokyonight.util").blend("#e0af68", 0xcc / 0xff, background),
-  }
+  hl.NeoTreeGitConflict = { fg = palette.conflict(background) }
 end
 
 return M

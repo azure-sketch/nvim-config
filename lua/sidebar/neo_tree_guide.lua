@@ -150,24 +150,12 @@ end
 
 function M.wrap(statusline)
   local group = vim.api.nvim_create_augroup("NeoTreeActionGuide", { clear = true })
-  local pending = false
-
   vim.api.nvim_create_autocmd({ "CursorMoved", "BufEnter", "WinEnter", "ModeChanged", "VimResized" }, {
     group = group,
     callback = function(event)
-      if event.event == "CursorMoved" and vim.bo.filetype ~= "neo-tree" then
-        return
-      end
-      -- Do not redraw in the middle of window creation or movement.
-      -- Redraw once after the current operation finishes.
-      if pending then
-        return
-      end
-      pending = true
-      vim.schedule(function()
-        pending = false
+      if event.event ~= "CursorMoved" or vim.bo.filetype == "neo-tree" then
         vim.cmd.redrawstatus()
-      end)
+      end
     end,
   })
 

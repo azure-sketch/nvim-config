@@ -6,18 +6,12 @@ local keymaps = require("editor.keymaps")
 local is_editable = input.is_editable
 local resume_input = input.resume
 
--- quick_open と toggle_sidebar は setup() の中で設定されるため、
+-- quick_open は setup() の中で設定されるため、
 -- キーを押した時点で参照する。
 local workspace_actions = {
   quick_open = function()
     if M.quick_open then
       M.quick_open()
-    end
-  end,
-
-  toggle_sidebar = function()
-    if M.toggle_sidebar then
-      M.toggle_sidebar()
     end
   end,
 }
@@ -28,12 +22,11 @@ local function configure_buffer(buf)
   end
 
   -- 通常の編集ファイルだけを対象にする。
-  -- grug-farなどの専用画面には適用しない。
   if input.is_file_editor(buf) then
     keymaps.apply_file(buf, resume_input)
   end
 
-  -- 通常ファイルとgrug-farの両方に共通のキー。
+  -- 通常ファイルに共通のキー。
   keymaps.apply_area(buf, resume_input)
 
   -- ワークスペース共通のキー。
@@ -117,9 +110,6 @@ function M.setup()
   end
 
   keymaps.apply_global(M.quick_open)
-
-  local sidebar_actions = require("sidebar").setup_actions(resume_input)
-  M.toggle_sidebar = sidebar_actions.toggle_sidebar
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     if vim.api.nvim_buf_is_loaded(buf) then

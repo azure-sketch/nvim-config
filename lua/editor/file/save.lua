@@ -1,7 +1,5 @@
 local M = {}
 
-local scope = require("editor.scope")
-
 local function snapshot_buffers()
   local existing = {}
 
@@ -116,14 +114,6 @@ local function save_as(resume_input)
 end
 
 local function save(resume_input)
-  if scope.is_input_area(0) then
-    vim.notify(
-      "この入力画面では Ctrl+S で保存しません",
-      vim.log.levels.INFO
-    )
-    return
-  end
-
   if vim.api.nvim_buf_get_name(0) == "" then
     save_as(resume_input)
     return

@@ -1,9 +1,8 @@
 -- editorのキー定義を、影響範囲ごとに一覧で管理する。
--- 動作の実装は global/、area/、file/ に置き、ここでは「どのキーで何を呼ぶか」だけを書く。
+-- 動作の実装は global/、file/ に置き、ここでは「どのキーで何を呼ぶか」だけを書く。
 --
 -- 影響範囲:
 --   global: Neovim全体
---   area:   入力欄全体
 --   file:   通常ファイルのみ
 --
 -- 各項目: { モード, lhs, rhs, 説明, 追加オプション }
@@ -19,12 +18,21 @@ local function apply(buf, entries)
   end
 end
 
--- 入力欄で使うキー。
-local function area_entries(resume_input)
-  local save = require("editor.area.save")
-  local clipboard = require("editor.area.clipboard")
+-- 通常ファイルで使うキー。
+local function file_entries(resume_input)
+  local save = require("editor.file.save")
+  local clipboard = require("editor.file.clipboard")
+  local find = require("editor.file.find")
+  local lines = require("editor.file.lines")
+  local lsp = require("editor.file.lsp")
+  local navigation = require("editor.file.navigation")
+  local buffers = require("editor.file.buffers")
+  local problems = require("editor.file.problems")
+  local format = require("editor.file.format")
+  local replace = require("editor.file.replace")
+  local selection = require("editor.file.selection")
 
-  return {
+  local entries = {
     -- 保存
     { { "n", "i", "s", "x" }, "<C-s>", function()
       save.write(resume_input)
@@ -57,23 +65,7 @@ local function area_entries(resume_input)
     -- 選択範囲を削除し、そのまま入力を続ける。
     { { "s", "x" }, "<BS>", '<C-g>"_c', "Delete selection" },
     { { "s", "x" }, "<Del>", '<C-g>"_c', "Delete selection" },
-  }
-end
 
--- 通常ファイルだけで使うキー。
-local function file_entries(resume_input)
-  local save = require("editor.area.save")
-  local find = require("editor.file.find")
-  local lines = require("editor.file.lines")
-  local lsp = require("editor.file.lsp")
-  local navigation = require("editor.file.navigation")
-  local buffers = require("editor.file.buffers")
-  local problems = require("editor.file.problems")
-  local format = require("editor.file.format")
-  local replace = require("editor.file.replace")
-  local selection = require("editor.file.selection")
-
-  local entries = {
     -- 名前を付けて保存。
     { { "n", "i" }, "<C-S-s>", function()
       save.save_as(resume_input)
@@ -318,10 +310,6 @@ end
 
 function M.apply_file(buf, resume_input)
   apply(buf, file_entries(resume_input))
-end
-
-function M.apply_area(buf, resume_input)
-  apply(buf, area_entries(resume_input))
 end
 
 return M

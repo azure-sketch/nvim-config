@@ -2,14 +2,13 @@
 -- 動作の実装は global/、area/、file/ に置き、ここでは「どのキーで何を呼ぶか」だけを書く。
 --
 -- 影響範囲:
---   global: Neovim全体（ワークスペース共通のキーは lua/bindings.lua で定義）
+--   global: Neovim全体
 --   area:   入力欄全体
 --   file:   通常ファイルのみ
 --
 -- 各項目: { モード, lhs, rhs, 説明, 追加オプション }
 local M = {}
 
-local bindings = require("bindings")
 local keymap = require("keymap")
 
 local function apply(buf, entries)
@@ -305,10 +304,7 @@ local function file_entries(resume_input)
 end
 
 -- Neovim全体に割り当てるキー。
--- quick_open のキーは lua/bindings.lua で定義されている。
-function M.apply_global(quick_open)
-  bindings.apply("quick_open", quick_open)
-
+function M.apply_global()
   keymap.set({ "n", "i", "s", "x" }, "<C-S-p>", "<Esc>:", {
     desc = "Command line",
   })
@@ -318,23 +314,6 @@ function M.apply_global(quick_open)
   keymap.set({ "n", "i", "s", "x" }, "<A-t>", function()
     require("snacks").picker.todo_comments()
   end, { desc = "Show TODO comments" })
-end
-
--- ワークスペース共通のキー（lua/bindings.lua）を編集バッファにも割り当てる。
-function M.apply_workspace(buf, actions)
-  bindings.apply("quick_open", actions.quick_open, {
-    buffer = buf,
-    silent = true,
-  })
-end
-
--- 入力開始後に、プラグイン初期化で上書きされ得るキーを再設定する。
-function M.refresh_quick_open(buf, actions)
-  bindings.apply("quick_open", actions.quick_open, {
-    modes = "i",
-    buffer = buf,
-    silent = true,
-  })
 end
 
 function M.apply_file(buf, resume_input)

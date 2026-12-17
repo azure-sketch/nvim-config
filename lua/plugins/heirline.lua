@@ -4,7 +4,6 @@ return {
 
     opts = function(_, opts)
       opts.winbar = nil
-      opts.statusline = require("sidebar.neo_tree_guide").wrap(opts.statusline)
     end,
   },
 }

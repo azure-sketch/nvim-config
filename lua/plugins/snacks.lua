@@ -45,7 +45,7 @@ return {
           editor = {
             bindings.lhs("focus_editor"),
             function()
-              require("edgy").goto_main()
+              vim.cmd("wincmd p")
               term.resume_editor()
             end,
             mode = { "n", "t" },

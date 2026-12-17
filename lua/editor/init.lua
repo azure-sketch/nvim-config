@@ -12,12 +12,7 @@ local function configure_buffer(buf)
   end
 
   -- 通常の編集ファイルだけを対象にする。
-  if input.is_file_editor(buf) then
-    keymaps.apply_file(buf, resume_input)
-  end
-
-  -- 通常ファイルに共通のキー。
-  keymaps.apply_area(buf, resume_input)
+  keymaps.apply_file(buf, resume_input)
 end
 
 -- 編集設定を適用した後、従来どおり入力復帰を予約する。

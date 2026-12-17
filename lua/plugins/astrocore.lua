@@ -45,6 +45,11 @@ return {
         fileformats = { "unix", "dos" },
         fileencodings = { "ucs-bom", "utf-8", "cp932", "euc-jp", "default" },
         foldcolumn = "1",
+
+        -- 全ウィンドウで1本のステータスラインにする。
+        laststatus = 3,
+        -- ウィンドウを開閉しても、画面上のテキスト位置を動かさない。
+        splitkeep = "screen",
       },
 
       g = {},
@@ -63,7 +68,6 @@ return {
       once = true,
       callback = function()
         require("editor").setup()
-        require("sidebar").setup()
       end,
     })
   end,

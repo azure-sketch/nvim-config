@@ -5,9 +5,6 @@ return {
     priority = 1000,
     opts = {
       style = "night",
-      on_highlights = function(hl, colors)
-        require("sidebar.neo_tree_git").highlights(hl, colors)
-      end,
     },
   },
 }

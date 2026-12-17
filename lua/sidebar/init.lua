@@ -3,7 +3,7 @@ local M = {}
 local views = require("sidebar.views")
 
 -- 有効にするプロバイダ。追加時はここに1行足す。表示順・キー登録順もこの順。
-local PROVIDERS = { "files", "search", "git" }
+local PROVIDERS = { "files", "git" }
 
 local last_view
 local loaded = false
@@ -21,12 +21,13 @@ end
 
 local function goto_editor()
   require("edgy").goto_main()
-  local win = require("sidebar.search_target").editor()
-  if win then
-    vim.api.nvim_set_current_win(win)
-    return win
+
+  local win = vim.api.nvim_get_current_win()
+  if views.name_of(vim.api.nvim_win_get_buf(win)) then
+    error("サイドバー以外の編集ウィンドウが見つかりません")
   end
-  error("サイドバー以外の編集ウィンドウが見つかりません")
+
+  return win
 end
 
 local function close_views()

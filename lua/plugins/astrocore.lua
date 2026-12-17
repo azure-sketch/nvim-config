@@ -46,16 +46,13 @@ return {
         fileencodings = { "ucs-bom", "utf-8", "cp932", "euc-jp", "default" },
         foldcolumn = "1",
 
-        -- 全ウィンドウで1本のステータスラインにする。
         laststatus = 3,
-        -- ウィンドウを開閉しても、画面上のテキスト位置を動かさない。
         splitkeep = "screen",
       },
 
       g = {},
     },
 
-    -- Neo-tree を無効化したため、AstroNvim 既定のエクスプローラー用キーを外す。
     mappings = {
       n = {
         ["<Leader>e"] = false,
@@ -63,10 +60,20 @@ return {
     },
 
     treesitter = {
-      ensure_installed = { "javascript", "typescript", "tsx", "jsdoc", "rust", "toml", "astro", "html", "css", "bash", "yaml" },
+      ensure_installed = {
+        "javascript",
+        "typescript",
+        "tsx",
+        "jsdoc",
+        "rust",
+        "toml",
+        "astro",
+        "html",
+        "css",
+        "bash",
+        "yaml"
+      },
     },
-
-    -- 自動保存などの編集動作は lua/editor/global/ に置く。
   },
 
   init = function()

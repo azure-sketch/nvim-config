@@ -1,10 +1,11 @@
+---@type LazySpec
 return {
   "saghen/blink.cmp",
 
   opts = function(_, opts)
     opts.keymap = opts.keymap or {}
 
-    -- VS Code風の編集操作に使うキー
+    -- カスタムキーと重複するキーを無効化
     local reserved_keys = {
       "g",
       "h",

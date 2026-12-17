@@ -3,7 +3,7 @@ local M = {}
 local views = require("sidebar.views")
 
 -- 有効にするプロバイダ。追加時はここに1行足す。表示順・キー登録順もこの順。
-local PROVIDERS = { "files", "git" }
+local PROVIDERS = { "files" }
 
 local last_view
 local loaded = false

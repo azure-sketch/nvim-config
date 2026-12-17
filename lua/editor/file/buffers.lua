@@ -1,21 +1,6 @@
 local M = {}
 
--- 名前付きの通常ファイル、または変更済みの無名バッファが残っているか。
-local function has_file_buffer()
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_valid(buf)
-        and vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
-    then
-      if vim.api.nvim_buf_get_name(buf) ~= "" or vim.bo[buf].modified then
-        return true
-      end
-    end
-  end
-  return false
-end
-
 function M.close()
-  local win = vim.api.nvim_get_current_win()
   local buf = vim.api.nvim_get_current_buf()
   local ok, err = pcall(function()
     -- listedの有無や残数によらずウィンドウを保持する公開APIを使う。
@@ -25,25 +10,7 @@ function M.close()
 
   if not ok then
     vim.notify(tostring(err), vim.log.levels.WARN)
-    return
   end
-
-  vim.schedule(function()
-    -- キャンセル時や別処理による窓の破棄・切替を上書きしない。
-    if not vim.api.nvim_win_is_valid(win)
-        or vim.api.nvim_win_get_buf(win) == buf
-        or has_file_buffer()
-    then
-      return
-    end
-    local replacement = vim.api.nvim_win_get_buf(win)
-    if vim.bo[replacement].buftype == ""
-        and vim.api.nvim_buf_get_name(replacement) == ""
-        and not vim.bo[replacement].modified
-    then
-      require("editor.global.dashboard").show(win)
-    end
-  end)
 end
 
 local function switch_buffer(direction, resume_input)

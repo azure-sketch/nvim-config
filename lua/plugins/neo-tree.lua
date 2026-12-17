@@ -1,6 +1,12 @@
 local layout = require("layout")
 local bindings = require("bindings")
 
+-- Neovim から起動する git だけに status.showUntrackedFiles=all を適用し、
+-- 未追跡フォルダをファイル単位で表示する(neo-tree の Git バッジ用)。
+vim.env.GIT_CONFIG_COUNT = "1"
+vim.env.GIT_CONFIG_KEY_0 = "status.showUntrackedFiles"
+vim.env.GIT_CONFIG_VALUE_0 = "all"
+
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",

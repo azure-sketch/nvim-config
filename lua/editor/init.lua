@@ -6,16 +6,6 @@ local keymaps = require("editor.keymaps")
 local is_editable = input.is_editable
 local resume_input = input.resume
 
--- quick_open は setup() の中で設定されるため、
--- キーを押した時点で参照する。
-local workspace_actions = {
-  quick_open = function()
-    if M.quick_open then
-      M.quick_open()
-    end
-  end,
-}
-
 local function configure_buffer(buf)
   if not is_editable(buf) then
     return
@@ -28,24 +18,6 @@ local function configure_buffer(buf)
 
   -- 通常ファイルに共通のキー。
   keymaps.apply_area(buf, resume_input)
-
-  -- ワークスペース共通のキー。
-  keymaps.apply_workspace(buf, workspace_actions)
-end
-
--- 入力開始後に、プラグイン初期化で上書きされ得るキーを再設定する。
-local function schedule_quick_open_refresh(buf)
-  vim.schedule(function()
-    if not vim.api.nvim_buf_is_valid(buf) then
-      return
-    end
-
-    if not is_editable(buf) then
-      return
-    end
-
-    keymaps.refresh_quick_open(buf, workspace_actions)
-  end)
 end
 
 -- 編集設定を適用した後、従来どおり入力復帰を予約する。
@@ -65,22 +37,11 @@ function M.setup()
   require("editor.global.trim").setup()
   require("editor.global.autosave").setup()
   require("editor.global.autoread").setup()
-  require("editor.global.initial_buffer").setup()
-  require("editor.global.dashboard").setup()
 
   local group = vim.api.nvim_create_augroup(
     "Editor",
     { clear = true }
   )
-
-  -- 入力開始時のプラグイン初期化が終わった後にも、
-  -- ファイル検索キーを割り当て直す。
-  vim.api.nvim_create_autocmd("InsertEnter", {
-    group = group,
-    callback = function(event)
-      schedule_quick_open_refresh(event.buf)
-    end,
-  })
 
   -- 新しく表示された編集バッファへ設定する。
   vim.api.nvim_create_autocmd({
@@ -103,13 +64,7 @@ function M.setup()
     callback = resume_input,
   })
 
-  local quick_open = require("editor.global.quick_open")
-
-  M.quick_open = function()
-    quick_open.open(resume_input)
-  end
-
-  keymaps.apply_global(M.quick_open)
+  keymaps.apply_global()
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     if vim.api.nvim_buf_is_loaded(buf) then

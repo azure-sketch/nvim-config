@@ -19,9 +19,6 @@ return {
         position = "left",
         width = layout.sidebar.width,
         mappings = {
-          [bindings.lhs("toggle_sidebar")] = function()
-            require("editor").toggle_sidebar()
-          end,
           [bindings.lhs("quick_open")] = function()
             require("editor").quick_open()
           end,

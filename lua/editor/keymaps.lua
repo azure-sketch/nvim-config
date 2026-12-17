@@ -326,11 +326,6 @@ function M.apply_workspace(buf, actions)
     buffer = buf,
     silent = true,
   })
-
-  bindings.apply("toggle_sidebar", actions.toggle_sidebar, {
-    buffer = buf,
-    silent = true,
-  })
 end
 
 -- 入力開始後に、プラグイン初期化で上書きされ得るキーを再設定する。

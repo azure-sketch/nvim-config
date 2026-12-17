@@ -8,11 +8,6 @@ local bindings = {
     modes = { "n", "i", "s", "x" },
     desc = "Quick open file",
   },
-  toggle_sidebar = {
-    lhs = "<C-b>",
-    modes = { "n", "i", "s", "x" },
-    desc = "Toggle sidebar visibility",
-  },
 }
 
 local function binding_of(name)

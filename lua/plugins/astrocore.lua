@@ -55,6 +55,13 @@ return {
       g = {},
     },
 
+    -- Neo-tree を無効化したため、AstroNvim 既定のエクスプローラー用キーを外す。
+    mappings = {
+      n = {
+        ["<Leader>e"] = false,
+      },
+    },
+
     treesitter = {
       ensure_installed = { "javascript", "typescript", "tsx", "jsdoc", "rust", "toml", "astro", "html", "css", "bash", "yaml" },
     },

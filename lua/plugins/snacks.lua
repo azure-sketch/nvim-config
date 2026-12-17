@@ -1,7 +1,3 @@
-local layout = require("layout")
-local bindings = require("bindings")
-local term = require("terminal")
-
 return {
   "folke/snacks.nvim",
 
@@ -32,36 +28,6 @@ return {
           },
         },
       },
-    },
-
-    terminal = {
-      enabled = true,
-
-      win = {
-        position = "bottom",
-        height = layout.terminal.height,
-
-        keys = {
-          editor = {
-            bindings.lhs("focus_editor"),
-            function()
-              vim.cmd("wincmd p")
-              term.resume_editor()
-            end,
-            mode = { "n", "t" },
-            desc = bindings.desc("focus_editor"),
-          },
-        },
-      },
-    },
-  },
-
-  keys = {
-    {
-      "<C-@>",
-      term.toggle,
-      mode = { "n", "i", "s", "x", "t" },
-      desc = "Toggle integrated terminal",
     },
   },
 }

@@ -13,11 +13,6 @@ local bindings = {
     modes = { "n", "i", "s", "x" },
     desc = "Toggle sidebar visibility",
   },
-  focus_editor = {
-    lhs = "<C-1>",
-    modes = { "n", "i", "s", "x" },
-    desc = "Focus editor",
-  },
 }
 
 local function binding_of(name)

@@ -33,6 +33,7 @@ local function file_entries(resume_input)
   local format = require("editor.file.format")
   local replace = require("editor.file.replace")
   local selection = require("editor.file.selection")
+  local json_sort = require("editor.file.json_sort")
 
   local entries = {
     -- 保存
@@ -213,7 +214,7 @@ local function file_entries(resume_input)
     end
   end
 
-  -- 問題一覧・整形・置換
+  -- 問題一覧・整形・置換・JSONキーの並べ替え
   vim.list_extend(entries, {
     { { "n", "i" }, "<C-S-m>", function()
       problems.show(resume_input)
@@ -224,6 +225,12 @@ local function file_entries(resume_input)
     { { "n", "i" }, "<C-h>", function()
       replace.open(resume_input)
     end, "Replace in current file" },
+    { { "n", "i" }, "<C-S-a>", function()
+      json_sort.sort_all(resume_input)
+    end, "Sort JSON keys" },
+    { { "s", "x" }, "<C-S-a>", function()
+      json_sort.sort_selection(resume_input)
+    end, "Sort JSON keys in selection" },
   })
 
   -- 行の選択・コピー・切り取り

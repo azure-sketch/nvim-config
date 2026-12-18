@@ -1,21 +1,17 @@
--- WSLではwin32yank経由でWindowsのクリップボードを使う。
 local clipboard
 if vim.fn.has "wsl" == 1 then
   local win32yank = "/usr/local/bin/win32yank.exe"
 
   clipboard = {
     name = "Windows clipboard via win32yank",
-
     copy = {
       ["+"] = { win32yank, "-i", "--crlf" },
       ["*"] = { win32yank, "-i", "--crlf" },
     },
-
     paste = {
       ["+"] = { win32yank, "-o", "--lf" },
       ["*"] = { win32yank, "-o", "--lf" },
     },
-
     cache_enabled = 0,
   }
 end
@@ -71,11 +67,8 @@ return {
         laststatus = 3,
         splitkeep = "screen",
 
-        -- Shift+移動で選択を開始・解除する。
         keymodel = { "startsel", "stopsel" },
 
-        -- キーやマウスによる選択をSelectモードにする。
-        -- 選択後の文字入力は、選択範囲の置き換えになる。
         selectmode = { "mouse", "key" },
         selection = "exclusive",
 

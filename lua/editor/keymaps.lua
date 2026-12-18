@@ -8,13 +8,15 @@
 -- 各項目: { モード, lhs, rhs, 説明, 追加オプション }
 local M = {}
 
-local keymap = require("keymap")
-
+-- 通常のバッファ用マッピングとして登録する。個別オプションも指定できる。
 local function apply(buf, entries)
-  local map = keymap.for_buffer(buf)
-
   for _, entry in ipairs(entries) do
-    map(entry[1], entry[2], entry[3], entry[4], entry[5])
+    local options = { silent = true, desc = entry[4] }
+    for key, value in pairs(entry[5] or {}) do
+      options[key] = value
+    end
+    options.buffer = buf
+    vim.keymap.set(entry[1], entry[2], entry[3], options)
   end
 end
 
@@ -31,6 +33,7 @@ local function file_entries(resume_input)
   local format = require("editor.file.format")
   local replace = require("editor.file.replace")
   local selection = require("editor.file.selection")
+  local json_sort = require("editor.file.json_sort")
 
   local entries = {
     -- 保存
@@ -211,7 +214,7 @@ local function file_entries(resume_input)
     end
   end
 
-  -- 問題一覧・整形・置換
+  -- 問題一覧・整形・置換・JSONキーの並べ替え
   vim.list_extend(entries, {
     { { "n", "i" }, "<C-S-m>", function()
       problems.show(resume_input)
@@ -222,6 +225,12 @@ local function file_entries(resume_input)
     { { "n", "i" }, "<C-h>", function()
       replace.open(resume_input)
     end, "Replace in current file" },
+    { { "n", "i" }, "<C-S-a>", function()
+      json_sort.sort_all(resume_input)
+    end, "Sort JSON keys" },
+    { { "s", "x" }, "<C-S-a>", function()
+      json_sort.sort_selection(resume_input)
+    end, "Sort JSON keys in selection" },
   })
 
   -- 行の選択・コピー・切り取り
@@ -297,13 +306,13 @@ end
 
 -- Neovim全体に割り当てるキー。
 function M.apply_global()
-  keymap.set({ "n", "i", "s", "x" }, "<C-S-p>", "<Esc>:", {
+  vim.keymap.set({ "n", "i", "s", "x" }, "<C-S-p>", "<Esc>:", {
     desc = "Command line",
   })
 
   -- プロジェクト内のTODOマーカー一覧(Snacks picker)。
   -- Ctrl+Shift+TはWindowsターミナルの新規タブと衝突するためAlt+Tを使う。
-  keymap.set({ "n", "i", "s", "x" }, "<A-t>", function()
+  vim.keymap.set({ "n", "i", "s", "x" }, "<A-t>", function()
     require("snacks").picker.todo_comments()
   end, { desc = "Show TODO comments" })
 end

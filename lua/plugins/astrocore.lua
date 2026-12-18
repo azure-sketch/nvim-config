@@ -1,3 +1,21 @@
+local clipboard
+if vim.fn.has "wsl" == 1 then
+  local win32yank = "/usr/local/bin/win32yank.exe"
+
+  clipboard = {
+    name = "Windows clipboard via win32yank",
+    copy = {
+      ["+"] = { win32yank, "-i", "--crlf" },
+      ["*"] = { win32yank, "-i", "--crlf" },
+    },
+    paste = {
+      ["+"] = { win32yank, "-o", "--lf" },
+      ["*"] = { win32yank, "-o", "--lf" },
+    },
+    cache_enabled = 0,
+  }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -48,9 +66,18 @@ return {
 
         laststatus = 3,
         splitkeep = "screen",
+
+        keymodel = { "startsel", "stopsel" },
+
+        selectmode = { "mouse", "key" },
+        selection = "exclusive",
+
+        mouse = "a",
       },
 
-      g = {},
+      g = {
+        clipboard = clipboard,
+      },
     },
 
     mappings = {

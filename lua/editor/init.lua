@@ -1,6 +1,6 @@
 local M = {}
 
-local input = require("editor.scope")
+local input = require("editor.input")
 local keymaps = require("editor.keymaps")
 
 local is_editable = input.is_editable
@@ -15,8 +15,7 @@ local function configure_buffer(buf)
   keymaps.apply_file(buf, resume_input)
 end
 
--- 編集設定を適用した後、従来どおり入力復帰を予約する。
--- イベントごとの予約回数と処理順は変更しない。
+-- キーマップを設定してから、入力状態へ戻す。
 local function schedule_editor_configuration(buf)
   vim.schedule(function()
     if vim.api.nvim_buf_is_valid(buf) then
@@ -28,7 +27,6 @@ local function schedule_editor_configuration(buf)
 end
 
 function M.setup()
-  require("editor.global.options").setup()
   require("editor.global.trim").setup()
   require("editor.global.autosave").setup()
   require("editor.global.autoread").setup()

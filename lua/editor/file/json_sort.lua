@@ -1,3 +1,5 @@
+-- JSON のキーを jq --sort-keys で並べ替える。
+-- キーの割り当ては editor/keymaps.lua にある。
 local M = {}
 
 local MAX_INDENT = 7
@@ -101,8 +103,8 @@ local function sort_range(bufnr, first, last, indent_args, unit)
   vim.api.nvim_buf_set_lines(bufnr, first - 1, last, false, sorted)
 end
 
--- :JsonSortKeys の本体。範囲指定があればその行だけを対象にする
-function M.run(args)
+-- first / last が nil ならバッファ全体、あればその行だけを対象にする
+local function run(first, last)
   local bufnr = vim.api.nvim_get_current_buf()
 
   local message, level = check_buffer(bufnr)
@@ -111,11 +113,30 @@ function M.run(args)
   end
 
   local indent_args, unit = indent_style(bufnr)
-  if args.range == 0 then
-    sort_buffer(bufnr, indent_args)
+  if first then
+    sort_range(bufnr, first, last, indent_args, unit)
   else
-    sort_range(bufnr, args.line1, args.line2, indent_args, unit)
+    sort_buffer(bufnr, indent_args)
   end
+end
+
+-- バッファ全体のキーを並べ替える。
+function M.sort_all(resume_input)
+  run()
+  resume_input()
+end
+
+-- Select / Visual モードで選択した行だけを並べ替える。
+function M.sort_selection(resume_input)
+  local first, last = vim.fn.line("v"), vim.fn.line(".")
+  if first > last then
+    first, last = last, first
+  end
+
+  -- 選択を解除してから編集する。
+  vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+  run(first, last)
+  resume_input()
 end
 
 return M

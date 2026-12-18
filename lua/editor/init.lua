@@ -28,7 +28,6 @@ local function schedule_editor_configuration(buf)
 end
 
 function M.setup()
-  require("editor.global.options").setup()
   require("editor.global.trim").setup()
   require("editor.global.autosave").setup()
   require("editor.global.autoread").setup()

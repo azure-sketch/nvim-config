@@ -8,13 +8,15 @@
 -- 各項目: { モード, lhs, rhs, 説明, 追加オプション }
 local M = {}
 
-local keymap = require("keymap")
-
+-- 通常のバッファ用マッピングとして登録する。個別オプションも指定できる。
 local function apply(buf, entries)
-  local map = keymap.for_buffer(buf)
-
   for _, entry in ipairs(entries) do
-    map(entry[1], entry[2], entry[3], entry[4], entry[5])
+    local options = { silent = true, desc = entry[4] }
+    for key, value in pairs(entry[5] or {}) do
+      options[key] = value
+    end
+    options.buffer = buf
+    vim.keymap.set(entry[1], entry[2], entry[3], options)
   end
 end
 
@@ -297,13 +299,13 @@ end
 
 -- Neovim全体に割り当てるキー。
 function M.apply_global()
-  keymap.set({ "n", "i", "s", "x" }, "<C-S-p>", "<Esc>:", {
+  vim.keymap.set({ "n", "i", "s", "x" }, "<C-S-p>", "<Esc>:", {
     desc = "Command line",
   })
 
   -- プロジェクト内のTODOマーカー一覧(Snacks picker)。
   -- Ctrl+Shift+TはWindowsターミナルの新規タブと衝突するためAlt+Tを使う。
-  keymap.set({ "n", "i", "s", "x" }, "<A-t>", function()
+  vim.keymap.set({ "n", "i", "s", "x" }, "<A-t>", function()
     require("snacks").picker.todo_comments()
   end, { desc = "Show TODO comments" })
 end
